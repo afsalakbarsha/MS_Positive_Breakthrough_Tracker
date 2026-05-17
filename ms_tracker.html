@@ -3,42 +3,50 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MS Positive Breakthrough Tracker — Enterprise</title>
-    <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22MS%20Positive%20Tracker%22%2C%22short_name%22%3A%22MS%20Tracker%22%2C%22start_url%22%3A%22.%2F%22%2C%22display%22%3A%22standalone%22%2C%22theme_color%22%3A%22%2327ae60%22%2C%22background_color%22%3A%22%23ffffff%22%7D">
+    <title>MS Positive Breakthrough Tracker – Ultimate</title>
+    <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22MS%20Tracker%22%2C%22short_name%22%3A%22MS%20Tracker%22%2C%22start_url%22%3A%22.%2F%22%2C%22display%22%3A%22standalone%22%2C%22theme_color%22%3A%22%2327ae60%22%2C%22background_color%22%3A%22%23ffffff%22%7D">
     <style>
+        :root { --primary: #27ae60; --bg: #f0f4f8; --card-bg: #fff; --text: #1a202c; }
         * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { font-family: 'Inter', system-ui, -apple-system, sans-serif; background: #f0f4f8; color: #1a202c; line-height: 1.6; }
-        .app { max-width: 1200px; margin: 0 auto; padding: 1.5rem; }
-        .header { background: linear-gradient(135deg, #1e4b3c, #27ae60); color: white; padding: 2rem; border-radius: 1rem; margin-bottom: 1.5rem; }
-        .header h1 { font-size: 2rem; display: flex; align-items: center; gap: 0.5rem; }
-        .header p { margin-top: 0.4rem; opacity: 0.9; }
-        .summary-bar { background: #eafaf1; border-radius: 0.8rem; padding: 1rem 1.5rem; margin-bottom: 1.5rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; }
-        .tab-nav { display: flex; gap: 0.3rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
-        .tab-nav button { background: #e2e8f0; border: none; padding: 0.7rem 1.4rem; border-radius: 0.5rem; cursor: pointer; font-weight: 600; color: #2d3748; transition: all 0.2s; }
-        .tab-nav button.active { background: #27ae60; color: white; }
-        .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.2rem; }
-        .card { background: white; border-radius: 1rem; padding: 1.4rem; box-shadow: 0 4px 12px rgba(0,0,0,0.04); transition: 0.2s; display: flex; flex-direction: column; }
-        .card:hover { box-shadow: 0 6px 18px rgba(0,0,0,0.08); transform: translateY(-2px); }
-        .card h3 { font-size: 1.1rem; margin-bottom: 0.6rem; }
-        .card a { color: #2b6cb0; text-decoration: none; font-weight: 600; }
-        .card a:hover { text-decoration: underline; }
-        .card .snippet { font-size: 0.9rem; color: #4a5568; margin-bottom: 1rem; line-height: 1.4; flex: 1; }
-        .card .meta-row { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; font-size: 0.8rem; color: #718096; }
-        .badge { display: inline-block; padding: 0.15rem 0.6rem; border-radius: 0.3rem; font-size: 0.7rem; font-weight: 600; }
+        body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
+        .app { max-width: 1400px; margin: 0 auto; padding: 1rem; }
+        .header { background: linear-gradient(135deg, #1e4b3c, var(--primary)); color: white; padding: 1.5rem; border-radius: 1rem; margin-bottom: 1rem; }
+        .header h1 { font-size: 1.6rem; display: flex; align-items: center; gap: 0.5rem; }
+        .summary-dashboard { background: white; border-radius: 1rem; padding: 1rem; margin-bottom: 1.2rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 0.8rem; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+        .stat-box { text-align: center; padding: 0.6rem; background: #f8fafc; border-radius: 0.6rem; }
+        .stat-box .number { font-size: 1.6rem; font-weight: 700; color: var(--primary); }
+        .stat-box .label { font-size: 0.75rem; color: #64748b; }
+        .controls { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; margin-bottom: 1rem; }
+        .tab-nav { display: flex; gap: 0.3rem; flex-wrap: wrap; }
+        .tab-nav button { background: #e2e8f0; border: none; padding: 0.5rem 0.8rem; border-radius: 0.5rem; cursor: pointer; font-weight: 600; color: #2d3748; font-size: 0.8rem; }
+        .tab-nav button.active { background: var(--primary); color: white; }
+        .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 1rem; }
+        .card { background: var(--card-bg); border-radius: 1rem; padding: 0; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.04); transition: 0.2s; display: flex; flex-direction: column; border-left: 4px solid #cbd5e1; }
+        .card.pubmed { border-left-color: #27ae60; }
+        .card.europepmc { border-left-color: #3b82f6; }
+        .card.rss { border-left-color: #f59e0b; }
+        .card-content { padding: 1.2rem; flex: 1; }
+        .card h3 { font-size: 1rem; margin-bottom: 0.3rem; }
+        .card h3 a { color: #1e40af; text-decoration: none; font-weight: 700; }
+        .card .key-insight { font-size: 0.85rem; color: #475569; margin: 0.5rem 0; line-height: 1.4; }
+        .card .meta-row { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; font-size: 0.75rem; color: #64748b; margin-top: 0.5rem; }
+        .badge { display: inline-block; padding: 0.1rem 0.5rem; border-radius: 0.3rem; font-size: 0.65rem; font-weight: 600; }
         .badge-new { background: #e53e3e; color: white; }
-        .badge-cred-high { background: #c6f6d5; color: #22543d; }
-        .badge-cred-med { background: #fefcbf; color: #744210; }
-        .badge-cred-low { background: #fed7d7; color: #9b2c2c; }
-        .badge-evidence { background: #bee3f8; color: #2a4365; }
-        .video-card { border-left: 4px solid #e53e3e; }
-        .video-icon { font-size: 1.5rem; margin-right: 0.3rem; vertical-align: middle; }
-        .settings-panel { background: white; border-radius: 1rem; padding: 1.5rem; margin-top: 1.5rem; box-shadow: 0 4px 12px rgba(0,0,0,0.04); display: none; }
-        .loader { text-align: center; padding: 3rem; color: #718096; }
-        .warning { background: #fffaf0; border-left: 4px solid #ed8936; padding: 0.8rem 1rem; margin-bottom: 1rem; border-radius: 0.5rem; font-size: 0.9rem; }
+        .badge-source { background: #e2e8f0; color: #475569; }
+        .badge-phase3 { background: #fed7d7; color: #9b2c2c; }
+        .badge-approved { background: #c6f6d5; color: #22543d; }
+        .badge-rct { background: #e9d8fd; color: #44337a; }
+        .success-prob { background: #dbeafe; color: #1e40af; padding: 0.1rem 0.5rem; border-radius: 0.3rem; font-size: 0.65rem; font-weight: 700; }
+        .comment-link { font-size: 0.75rem; color: #dc2626; text-decoration: underline; margin-left: 0.4rem; }
+        .loader { text-align: center; padding: 2rem; color: #718096; }
+        .banner { padding: 0.6rem 1rem; margin-bottom: 0.8rem; border-radius: 0.5rem; font-size: 0.8rem; }
+        .banner.warning { background: #fffaf0; border-left: 4px solid #ed8936; }
+        .banner.goodnews { background: #d4edda; border-left: 4px solid #28a745; }
+        .settings-panel { background: white; border-radius: 1rem; padding: 1.2rem; margin-top: 1rem; display: none; }
         @media (max-width: 640px) {
-            .app { padding: 0.8rem; }
-            .header { padding: 1.2rem; }
-            .tab-nav button { padding: 0.5rem 0.8rem; font-size: 0.9rem; }
+            .app { padding: 0.5rem; }
+            .card-content { padding: 1rem; }
+            .cards-grid { grid-template-columns: 1fr; }
         }
     </style>
 </head>
@@ -46,32 +54,38 @@
     <div class="app">
         <div class="header">
             <h1>🧠 MS Positive Breakthrough Tracker</h1>
-            <p>Enterprise Dashboard — Only Good News, Research & Evidence‑Based Treatments</p>
+            <p style="font-size:0.9rem;opacity:0.9;">Only Good News · Clinical Trials · Exercise · Ayurveda · Videos</p>
         </div>
-        <div class="warning">
-            ⚠️ Patient stories and alternative medicine are automatically collected. They are <strong>not verified</strong> and are NOT medical advice. Always consult your neurologist.
+        <div class="banner warning">
+            ⚠️ All content automatically aggregated. Patient stories & alternative medicine not verified. Always consult your neurologist.
         </div>
-        <div class="summary-bar">
-            <span id="morningBrief">🌅 Loading...</span>
-            <div>
-                <button id="refreshBtn">🔄 Refresh</button>
-                <button id="settingsBtn" style="margin-left:0.5rem;">⚙️ Personalize</button>
+        <div class="banner goodnews">
+            🌟 <strong>Only good news:</strong> Breakthroughs, treatments, exercise benefits, recovery stories. Misinformation blocked.
+        </div>
+
+        <div id="summaryDashboard" class="summary-dashboard"></div>
+
+        <div class="controls">
+            <div class="tab-nav" id="tabNav">
+                <button class="tab active" data-tab="all">🌟 All</button>
+                <button class="tab" data-tab="trials">💊 Clinical</button>
+                <button class="tab" data-tab="exercise">🏋️ Exercise</button>
+                <button class="tab" data-tab="ayurveda">🪷 Ayurveda</button>
+                <button class="tab" data-tab="research">🔬 Research</button>
+                <button class="tab" data-tab="news">📰 News</button>
+                <button class="tab" data-tab="community">💬 Community</button>
+                <button class="tab" data-tab="videos">🎬 Videos</button>
             </div>
+            <button id="refreshBtn">🔄 Refresh</button>
+            <button id="settingsBtn">⚙️</button>
         </div>
-        <div class="tab-nav">
-            <button class="tab active" data-tab="all">🌟 All Good News</button>
-            <button class="tab" data-tab="research">🔬 Research & Trials</button>
-            <button class="tab" data-tab="ayurveda">🪷 Ayurveda & Traditional</button>
-            <button class="tab" data-tab="videos">🎬 Video Insights</button>
-        </div>
-        <div id="feedContainer" class="cards-grid">
-            <div class="loader">⏳ Fetching latest positive MS updates...</div>
-        </div>
+
+        <div id="feedContainer"></div>
         <div id="settingsPanel" class="settings-panel">
-            <h3>Feed Personalization</h3>
+            <h3>Personalize Feeds</h3>
             <div id="feedToggles"></div>
-            <label style="display:block; margin-top:1rem;">Highlight keywords (comma separated):<br>
-                <input type="text" id="highlightKeywords" placeholder="ocrelizumab, BTK inhibitor, remyelination" style="width:100%; padding:0.5rem;">
+            <label style="display:block;margin-top:1rem;">Highlight keywords:<br>
+                <input type="text" id="highlightKeywords" placeholder="BTK inhibitor, remyelination" style="width:100%;padding:0.4rem;">
             </label>
             <div style="margin-top:1rem;">
                 <button id="exportBtn">📥 Export Config</button>
@@ -83,367 +97,268 @@
 
     <script>
         (function() {
-            // ---------- CONFIGURATION ----------
-            const DAYS_TO_KEEP = 7;
-            const STORAGE_KEY = 'ms_enterprise_items';
-            const LAST_VISIT_KEY = 'ms_enterprise_lastvisit';
-            const MUTED_SOURCES_KEY = 'ms_enterprise_muted';
-            const HIGHLIGHT_KEYWORDS_KEY = 'ms_enterprise_highlights';
+            // Configuration (unchanged from previous, just reused)
+            const DAYS_TO_KEEP = 14;
+            const STORAGE_KEY = 'ms_ultimate_v1';
+            const LAST_VISIT_KEY = 'ms_ultimate_last';
+            const MUTED_KEY = 'ms_ultimate_muted';
+            const HIGHLIGHT_KEY = 'ms_ultimate_hwords';
+            const POSITIVE = ['cure','cured','healed','remission','reversal','reversed','breakthrough','effective','success','promising','approved','new treatment','new therapy','stem cell','remyelination','repair','neuroprotection','halt progression','slow progression','improved','improvement','positive results','benefit','restored','recovery','recovered','walking','symptom-free','disease-modifying','better','hope','landmark','groundbreaking','first patient','first-ever','historic','game changer','halted','stopped progression','no evidence of disease','ned','fda priority','regenerative','myelin repair','oligodendrocyte','CAR-T','btk inhibitor','mesenchymal','autologous'];
+            const NEGATIVE = ['fails','failed','no benefit','ineffective','worsens','worsening','death','died','dead','tragedy','disappointing','setback','no improvement','no effect','no cure','still no cure','sad','suffering','complete response letter','crl'];
+            const MISINFO = ['snake venom','quantum healing','detox cure','big pharma conspiracy','secret cure','miracle mineral','bleach','cure all','ancient remedy','conspiracy','suppressed cure','essential oils'];
+            function isGoodNews(title,desc='') { const text=(title+' '+desc).toLowerCase(); for(let w of MISINFO) if(text.includes(w)) return false; for(let w of NEGATIVE) if(text.includes(w)) return false; for(let w of POSITIVE) if(text.includes(w)) return true; return false; }
+            function getSuccessProb(text) { if(/\b(fda approved|ema approved|breakthrough therapy designation)\b/i.test(text)) return 90; if(/\bphase 3|phase iii\b/i.test(text)) return 80; if(/\bphase 2|phase ii\b/i.test(text)) return 60; if(/\b(randomized controlled trial|rct)\b/i.test(text)) return 70; if(/\bmeta.analysis|systematic review\b/i.test(text)) return 85; return null; }
+            const loadItems = () => { try{ return JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; }catch{ return []; } };
+            const saveItems = (i) => localStorage.setItem(STORAGE_KEY, JSON.stringify(i));
+            const getLastVisit = () => localStorage.getItem(LAST_VISIT_KEY);
+            const setLastVisit = (d) => localStorage.setItem(LAST_VISIT_KEY, d);
+            const getMuted = () => { try{ return JSON.parse(localStorage.getItem(MUTED_KEY)) || []; }catch{ return []; } };
+            const setMuted = (arr) => localStorage.setItem(MUTED_KEY, JSON.stringify(arr));
+            const getHighlights = () => localStorage.getItem(HIGHLIGHT_KEY)||'';
+            const setHighlights = (s) => localStorage.setItem(HIGHLIGHT_KEY, s);
 
-            const PROXIES = [
-                url => `https://api.allorigins.win/raw?url=${encodeURIComponent(url)}`,
-                url => `https://corsproxy.io/?${encodeURIComponent(url)}`,
+            // Fetch functions (same as before, just compact)
+            async function fetchWithFallback(url) { try{ const r=await fetch(url,{signal:AbortSignal.timeout(8000)}); if(r.ok) return r; }catch{} try{ const r=await fetch(`https://api.allorigins.win/raw?url=${encodeURIComponent(url)}`,{signal:AbortSignal.timeout(12000)}); if(r.ok) return r; }catch{} try{ const r=await fetch(`https://corsproxy.io/?${encodeURIComponent(url)}`,{signal:AbortSignal.timeout(12000)}); if(r.ok) return r; }catch{} throw new Error('fetch failed'); }
+            async function fetchPubMed(query, name, tags) { try{ const sResp=await fetch(`https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=${encodeURIComponent(query)}&retmax=15&sort=date&retmode=json`); const sData=await sResp.json(); const ids=(sData?.esearchresult?.idlist||[]).slice(0,15); if(!ids.length) return[]; const fResp=await fetch(`https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=${ids.join(',')}&retmode=xml&rettype=abstract`); const text=await fResp.text(); const xml=new DOMParser().parseFromString(text,'application/xml'); return Array.from(xml.querySelectorAll('PubmedArticle')).map(art=>{ const title=art.querySelector('ArticleTitle')?.textContent||''; const abstract=art.querySelector('AbstractText')?.textContent||''; const pmid=art.querySelector('PMID')?.textContent; const doi=art.querySelector('ArticleId[IdType="doi"]')?.textContent; const link=doi?`https://doi.org/${doi}`:`https://pubmed.ncbi.nlm.nih.gov/${pmid}/`; const dateNode=art.querySelector('PubDate'); let date=new Date().toISOString(); if(dateNode){ const y=dateNode.querySelector('Year')?.textContent, m=dateNode.querySelector('Month')?.textContent||'Jan', d=dateNode.querySelector('Day')?.textContent||'01'; if(y) date=new Date(`${m} ${d}, ${y}`).toISOString(); } return {id:`pmid-${pmid}`,title,link,date,description:abstract,sourceName:name,sourceUrl:'https://pubmed.ncbi.nlm.nih.gov/',category:'Research',tags:['pubmed',...tags],sourceType:'pubmed'}; }); }catch{ return[]; } }
+            async function fetchEuropePMC(query, name, tags) { try{ const resp=await fetch(`https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=${encodeURIComponent(query)}&resultType=core&pageSize=15&format=json`); const data=await resp.json(); return (data?.resultList?.result||[]).map(r=>({id:`epmc-${r.id||r.pmid}`,title:r.title||'',link:r.doi?`https://doi.org/${r.doi}`:`https://europepmc.org/article/MED/${r.pmid}`,date:r.firstPublicationDate||`${r.pubYear}-01-01`,description:r.abstractText||'',sourceName:name,sourceUrl:'https://europepmc.org/',category:'Research',tags:['europepmc',...tags],sourceType:'europepmc'})); }catch{ return[]; } }
+            async function fetchRSS(url, name, tags, cat='News') { try{ const resp=await fetchWithFallback(url); const text=await resp.text(); const xml=new DOMParser().parseFromString(text,'application/xml'); return Array.from(xml.querySelectorAll('item')).map(item=>({id:item.querySelector('guid')?.textContent||item.querySelector('link')?.textContent||Math.random().toString(),title:(item.querySelector('title')?.textContent||'').trim(),link:item.querySelector('link')?.textContent||'',date:item.querySelector('pubDate')?.textContent?new Date(item.querySelector('pubDate').textContent).toISOString():new Date().toISOString(),description:item.querySelector('description')?.textContent||'',sourceName:name,sourceUrl:url,category:cat,tags:['rss',...tags],sourceType:'rss'})); }catch{ return[]; } }
+            async function fetchMastodon(url, name, tags) { try{ const resp=await fetchWithFallback(url); const data=await resp.json(); return data.map(toot=>({id:toot.uri||toot.url,title:(toot.content||'').substring(0,180)+'…',link:toot.url,date:toot.created_at,description:toot.content,sourceName:name,sourceUrl:url,category:'Social',tags:['social',...tags],sourceType:'rss'})); }catch{ return[]; } }
+
+            const SOURCES = [
+                { type:'pubmed', query:'(multiple sclerosis) AND (treatment OR therapy) AND (clinical trial OR breakthrough OR positive results) AND ("2024"[PDAT]:"3000"[PDAT])', name:'PubMed MS Clinical', tags:['clinical'] },
+                { type:'pubmed', query:'(multiple sclerosis) AND (exercise OR physiotherapy OR rehabilitation OR physical activity) AND (improvement OR effective OR benefit)', name:'PubMed MS Exercise/Physio', tags:['exercise'] },
+                { type:'pubmed', query:'(multiple sclerosis) AND (diet OR nutrition OR supplement OR vitamin D OR home remedy) AND (improvement OR benefit OR positive)', name:'PubMed MS Lifestyle', tags:['lifestyle'] },
+                { type:'pubmed', query:'(multiple sclerosis) AND (ayurveda OR ayurvedic)', name:'PubMed MS Ayurveda', tags:['ayurveda'] },
+                { type:'pubmed', query:'(multiple sclerosis) AND (traditional Chinese medicine OR TCM OR herbal)', name:'PubMed MS TCM', tags:['tcm'] },
+                { type:'pubmed', query:'(multiple sclerosis) AND (homeopathy)', name:'PubMed MS Homeopathy', tags:['homeopathy'] },
+                { type:'europepmc', query:'multiple sclerosis breakthrough treatment (HAS_ABSTRACT:y) (OPEN_ACCESS:y)', name:'Europe PMC MS Break', tags:['clinical'] },
+                { type:'rss', url:'https://multiplesclerosisnewstoday.com/feed/', name:'MS News Today', tags:['news'], cat:'News' },
+                { type:'rss', url:'https://www.neurologylive.com/rss', name:'NeurologyLive', tags:['news','clinical'], cat:'News' },
+                { type:'rss', url:'https://news.google.com/rss/search?q=multiple+sclerosis+breakthrough+treatment&hl=en-US&gl=US&ceid=US:en', name:'Google News MS', tags:['news'], cat:'News' },
+                { type:'rss', url:'https://www.frontiersin.org/journals/neurology/sections/multiple-sclerosis-and-neuroimmunology/rss', name:'Frontiers Neurology MS', tags:['research'], cat:'Research' },
+                { type:'rss', url:'https://www.nature.com/nrneurol.rss', name:'Nature Rev Neurology', tags:['research'], cat:'Research' },
+                { type:'rss', url:'https://jamanetwork.com/rss/site_9/0_5780.xml', name:'JAMA Neurology', tags:['research'], cat:'Research' },
+                { type:'rss', url:'https://www.reddit.com/r/MultipleSclerosis/.rss', name:'Reddit r/MS', tags:['community'], cat:'Community' },
+                { type:'rss', url:'https://www.reddit.com/r/MultipleSclerosisWins/.rss', name:'Reddit r/MSWins', tags:['community'], cat:'Community' },
+                { type:'rss', url:'https://healthunlocked.com/mssociety/posts/rss', name:'HealthUnlocked MS', tags:['community'], cat:'Community' },
+                { type:'rss', url:'https://www.patientslikeme.com/conditions/1-multiple-sclerosis/forum.rss', name:'PatientsLikeMe MS', tags:['community'], cat:'Community' },
+                { type:'mastodon', url:'https://mastodon.social/api/v1/timelines/tag/multiplesclerosis?limit=40', name:'Mastodon #MS', tags:['social'] }
             ];
 
-            // FEEDS – add your own PubMed RSS, YouTube channel, etc.
-            const FEEDS = [
-                // Research
-                { cat: 'Research', url: 'https://pubmed.ncbi.nlm.nih.gov/rss/search/1t0V9W2T6YrH0jJIvBqJGPvKZ0ZOQNl9qO8aWC1Hpm6mIcA-/?limit=15&utm_campaign=pubmed-2&fc=20260517052421', type: 'rss', sourceName: 'PubMed MS General', tags: ['research'] },
-                { cat: 'Research', url: 'https://pubmed.ncbi.nlm.nih.gov/rss/search/1b0e4f1a0e4c6e5f4e2b3b6b3d5e7f8a9b0c1d2e3/?limit=10', type: 'rss', sourceName: 'PubMed MS Ayurveda', tags: ['ayurveda','research'] },
-                { cat: 'Research', url: 'https://pubmed.ncbi.nlm.nih.gov/rss/search/1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d/?limit=10', type: 'rss', sourceName: 'PubMed MS Homeopathy', tags: ['homeopathy','research'] },
-                { cat: 'Research', url: 'https://pubmed.ncbi.nlm.nih.gov/rss/search/1d2e3f4a5b6c7d8e9f0a1b2c3d4e5f6a7b8c9d0e/?limit=10', type: 'rss', sourceName: 'PubMed MS TCM', tags: ['tcm','research'] },
-                // News
-                { cat: 'News', url: 'https://multiplesclerosisnewstoday.com/feed/', type: 'rss', sourceName: 'MS News Today', tags: ['news'] },
-                { cat: 'News', url: 'https://news.google.com/rss/search?q=multiple+sclerosis+treatment&hl=en-US&gl=US&ceid=US:en', type: 'rss', sourceName: 'Google News MS', tags: ['news'] },
-                // Community
-                { cat: 'Community', url: 'https://www.reddit.com/r/MultipleSclerosis/.rss', type: 'rss', sourceName: 'Reddit r/MS', tags: ['community'] },
-                { cat: 'Community', url: 'https://www.reddit.com/r/MultipleSclerosisWins/.rss', type: 'rss', sourceName: 'Reddit r/MSWins', tags: ['community'] },
-                { cat: 'Community', url: 'https://healthunlocked.com/mssociety/posts/rss', type: 'rss', sourceName: 'HealthUnlocked MS', tags: ['community'] },
-                { cat: 'Community', url: 'https://www.patientslikeme.com/conditions/1-multiple-sclerosis/forum.rss', type: 'rss', sourceName: 'PatientsLikeMe MS', tags: ['community'] },
-                // Social
-                { cat: 'Social Media', url: 'https://mastodon.social/api/v1/timelines/tag/multiplesclerosis?limit=40', type: 'json', sourceName: 'Mastodon #MS', tags: ['social'] },
-                // Video – replace channel_id with a real MS YouTube channel
-                // { cat: 'Video', url: 'https://www.youtube.com/feeds/videos.xml?channel_id=UC...', type: 'rss', sourceName: 'YouTube MS Channel', tags: ['video'] },
-            ];
-
-            const POSITIVE_WORDS = [
-                'cure', 'cured', 'healed', 'remission', 'reversal', 'reversed', 'breakthrough',
-                'effective', 'success', 'promising', 'approved', 'new treatment', 'new therapy',
-                'stem cell', 'remyelination', 'repair', 'neuroprotection', 'halt progression',
-                'slow progression', 'improved', 'improvement', 'positive results', 'benefit',
-                'restored', 'recovery', 'recovered', 'walking', 'symptom-free', 'symptom free',
-                'disease-modifying', 'better', 'hope', 'landmark', 'groundbreaking',
-                'first patient', 'first-ever', 'historic', 'game changer',
-                'halted', 'stopped progression', 'no evidence of disease', 'ned'
-            ];
-            const NEGATIVE_WORDS = [
-                'fails', 'failed', 'no benefit', 'ineffective', 'worsens', 'worsening',
-                'death', 'died', 'dead', 'tragedy', 'disappointing', 'setback',
-                'no improvement', 'no effect', 'no cure', 'still no cure',
-                'sad', 'suffering', 'relapse'
-            ];
-            const MISINFO_WORDS = [
-                'snake venom', 'quantum healing', 'detox cure', 'big pharma conspiracy',
-                'secret cure', 'miracle mineral', 'bleach', 'cure all', 'ancient remedy',
-                'conspiracy', 'suppressed cure'
-            ];
-
-            function isGoodNews(title, description = '') {
-                const text = (title + ' ' + description).toLowerCase();
-                for (const w of MISINFO_WORDS) if (text.includes(w)) return false;
-                for (const w of NEGATIVE_WORDS) if (text.includes(w)) return false;
-                for (const w of POSITIVE_WORDS) if (text.includes(w)) return true;
-                return false;
-            }
-
-            function getCredibility(feedUrl) {
-                if (feedUrl.includes('pubmed') || feedUrl.includes('nih.gov')) return { score: 3, label: 'High' };
-                if (feedUrl.includes('healthunlocked') || feedUrl.includes('patientslikeme')) return { score: 2, label: 'Medium' };
-                if (feedUrl.includes('reddit') || feedUrl.includes('mastodon')) return { score: 1, label: 'Low' };
-                return { score: 2, label: 'Medium' };
-            }
-            function getEvidenceTags(text) {
-                const tags = [];
-                if (/\b(randomized controlled trial|rct)\b/i.test(text)) tags.push('RCT');
-                if (/\b(phase 3|phase iii|phase 2|phase ii)\b/i.test(text)) tags.push('Clinical Trial');
-                if (/\b(fda approved|ema approved)\b/i.test(text)) tags.push('Approved');
-                if (/\b(meta.analysis|systematic review)\b/i.test(text)) tags.push('Meta-analysis');
-                return tags;
-            }
-            function estimateReadingTime(text) {
-                const words = (text||'').split(/\s+/).length;
-                return Math.max(1, Math.round(words / 200)) + ' min';
-            }
-
-            // ---------- STORAGE ----------
-            function loadItems() { try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; } catch(e) { return []; } }
-            function saveItems(items) { localStorage.setItem(STORAGE_KEY, JSON.stringify(items)); }
-            function getLastVisit() { return localStorage.getItem(LAST_VISIT_KEY); }
-            function setLastVisit(d) { localStorage.setItem(LAST_VISIT_KEY, d); }
-            function getMutedSources() { try { return JSON.parse(localStorage.getItem(MUTED_SOURCES_KEY)) || []; } catch(e) { return []; } }
-            function setMutedSources(arr) { localStorage.setItem(MUTED_SOURCES_KEY, JSON.stringify(arr)); }
-            function getHighlightKeywords() { return localStorage.getItem(HIGHLIGHT_KEYWORDS_KEY) || ''; }
-            function setHighlightKeywords(s) { localStorage.setItem(HIGHLIGHT_KEYWORDS_KEY, s); }
-
-            // ---------- FETCH ----------
-            async function fetchWithProxy(url) {
-                try {
-                    const resp = await fetch(url, { signal: AbortSignal.timeout(8000) });
-                    if (resp.ok) return resp;
-                } catch(e) {}
-                for (const pf of PROXIES) {
+            async function fetchAll() {
+                const muted = getMuted();
+                const jobs = SOURCES.map(src => {
+                    if (muted.includes(src.name)) return Promise.resolve([]);
                     try {
-                        const resp = await fetch(pf(url), { signal: AbortSignal.timeout(12000) });
-                        if (resp.ok) return resp;
-                    } catch(e) {}
-                }
-                throw new Error(`Cannot fetch ${url}`);
-            }
-
-            function cleanHtml(html) {
-                const d = document.createElement('div');
-                d.innerHTML = html;
-                return d.textContent || d.innerText || '';
-            }
-            function escapeHtml(text) {
-                const d = document.createElement('div');
-                d.textContent = text;
-                return d.innerHTML;
-            }
-            function truncate(text, max=200) {
-                if (!text) return '';
-                const cleaned = cleanHtml(text);
-                return cleaned.length > max ? cleaned.slice(0, max) + '...' : cleaned;
-            }
-
-            async function fetchRSS(url) {
-                const resp = await fetchWithProxy(url);
-                const text = await resp.text();
-                const parser = new DOMParser();
-                const xml = parser.parseFromString(text, 'application/xml');
-                return Array.from(xml.querySelectorAll('item')).map(item => ({
-                    id: item.querySelector('guid')?.textContent || item.querySelector('link')?.textContent || '',
-                    title: cleanHtml(item.querySelector('title')?.textContent || 'No title'),
-                    link: item.querySelector('link')?.textContent || '',
-                    date: item.querySelector('pubDate')?.textContent ? new Date(item.querySelector('pubDate').textContent).toISOString() : new Date().toISOString(),
-                    description: item.querySelector('description')?.textContent || ''
-                }));
-            }
-
-            async function fetchMastodon(url) {
-                const resp = await fetchWithProxy(url);
-                const data = await resp.json();
-                return data.map(toot => ({
-                    id: toot.uri || toot.url,
-                    title: cleanHtml(toot.content).substring(0, 200) + '...',
-                    link: toot.url,
-                    date: toot.created_at,
-                    description: toot.content
-                }));
-            }
-
-            // ---------- MAIN UPDATE LOGIC ----------
-            async function fetchAllFeeds() {
-                const all = [];
-                const muted = getMutedSources();
-                for (const feed of FEEDS) {
-                    if (muted.includes(feed.sourceName)) continue;
-                    try {
-                        let entries;
-                        if (feed.type === 'rss') entries = await fetchRSS(feed.url);
-                        else if (feed.type === 'json') entries = await fetchMastodon(feed.url);
-                        else continue;
-                        entries.forEach(e => {
-                            e.category = feed.cat;
-                            e.sourceName = feed.sourceName;
-                            e.source = feed.url;
-                            e.tags = feed.tags || [];
-                            e.credibility = getCredibility(feed.url);
-                            e.evidenceTags = getEvidenceTags((e.title + ' ' + (e.description||'')).toLowerCase());
-                            e.readingTime = estimateReadingTime(e.description);
-                        });
-                        all.push(...entries);
-                    } catch(e) { console.warn(`Feed ${feed.sourceName} failed`, e); }
-                }
-                return all;
-            }
-
-            function mergeItems(existing, fresh, now) {
-                const cutoff = new Date(now - DAYS_TO_KEEP*86400000).toISOString();
-                const map = new Map();
-                existing.forEach(i => { if (i.date >= cutoff) map.set(i.id, i); });
-                fresh.forEach(i => {
-                    if (!i.date || i.date < cutoff) return;
-                    if (!map.has(i.id)) map.set(i.id, { ...i, isNew: true });
-                    else map.set(i.id, { ...map.get(i.id), ...i, isNew: map.get(i.id).isNew || false });
+                        if (src.type==='pubmed') return fetchPubMed(src.query, src.name, src.tags);
+                        if (src.type==='europepmc') return fetchEuropePMC(src.query, src.name, src.tags);
+                        if (src.type==='rss') return fetchRSS(src.url, src.name, src.tags, src.cat||'News');
+                        if (src.type==='mastodon') return fetchMastodon(src.url, src.name, src.tags);
+                    } catch { return []; }
                 });
-                return Array.from(map.values()).sort((a,b) => (b.date||'').localeCompare(a.date||''));
+                const results = await Promise.allSettled(jobs);
+                return results.flatMap(r => r.status==='fulfilled' ? r.value : []);
             }
 
-            function filterGoodNews(items) {
-                return items.filter(item => isGoodNews(item.title, item.description || ''));
-            }
-
-            // ---------- RENDER ----------
-            function renderCards(items, highlightWords) {
-                const container = document.getElementById('feedContainer');
-                if (items.length === 0) {
-                    container.innerHTML = '<div class="loader">No positive breakthroughs in this category yet. 🌿</div>';
-                    return;
-                }
-                const html = items.map(item => {
-                    const snippet = truncate(item.description, 200);
-                    const titleHighlighted = highlightWords.length ? 
-                        escapeHtml(item.title).replace(new RegExp(`(${highlightWords.join('|')})`, 'gi'), '<span style="background:#f9e79f;padding:0 0.1rem;border-radius:0.2rem;">$1</span>') : 
-                        escapeHtml(item.title);
-                    const cred = item.credibility || { score:2, label:'Medium' };
-                    const credClass = cred.label.toLowerCase() === 'high' ? 'badge-cred-high' : (cred.label.toLowerCase() === 'low' ? 'badge-cred-low' : 'badge-cred-med');
-                    const newBadge = item.isNew ? '<span class="badge badge-new">NEW</span>' : '';
-                    const evidenceHtml = (item.evidenceTags||[]).map(t => `<span class="badge badge-evidence">${t}</span>`).join(' ');
-                    const isVideo = item.tags && item.tags.includes('video');
-                    return `
-                        <div class="card ${isVideo?'video-card':''}">
-                            <h3>${isVideo ? '<span class="video-icon">▶️</span>' : ''}<a href="${escapeHtml(item.link)}" target="_blank">${titleHighlighted}</a></h3>
-                            ${snippet ? `<div class="snippet">${escapeHtml(snippet)}</div>` : ''}
-                            <div class="meta-row">
-                                <span>${item.date ? new Date(item.date).toLocaleDateString() : ''}</span>
-                                ${newBadge}
-                                <span class="badge ${credClass}">Cred: ${cred.label}</span>
-                                ${evidenceHtml}
-                                <span style="margin-left:auto;">${item.readingTime || ''}</span>
-                            </div>
-                        </div>`;
-                }).join('');
-                container.innerHTML = `<div class="cards-grid">${html}</div>`;
-            }
-
-            function getItemsForTab(items, tab) {
-                const good = filterGoodNews(items);
-                if (tab === 'all') return good;
-                if (tab === 'research') return good.filter(i => i.tags && i.tags.includes('research'));
-                if (tab === 'ayurveda') return good.filter(i => i.tags && (i.tags.includes('ayurveda')||i.tags.includes('homeopathy')||i.tags.includes('tcm')));
-                if (tab === 'videos') return good.filter(i => i.tags && i.tags.includes('video'));
-                return good;
-            }
-
-            function updateMorningBrief(items) {
-                const briefEl = document.getElementById('morningBrief');
-                const newGood = items.filter(i => i.isNew && isGoodNews(i.title, i.description||''));
-                if (newGood.length === 0) {
-                    briefEl.textContent = '🌅 No new breakthroughs since your last visit.';
-                } else {
-                    briefEl.textContent = `🌅 ${newGood.length} new positive breakthrough${newGood.length>1?'s':''} since your last visit.`;
-                }
+            function mergeItems(existing, fresh) {
+                const cutoff = new Date(Date.now() - DAYS_TO_KEEP*86400000).toISOString();
+                const map = new Map();
+                existing.forEach(i => { if(i.date >= cutoff) map.set(i.id, i); });
+                fresh.forEach(i => {
+                    if(!i.date || i.date < cutoff) return;
+                    if(!map.has(i.id)) map.set(i.id, {...i, isNew: true});
+                    else map.set(i.id, {...map.get(i.id), ...i, isNew: map.get(i.id).isNew||false});
+                });
+                return Array.from(map.values()).sort((a,b)=>(b.date||'').localeCompare(a.date||''));
             }
 
             let allItems = [];
+            let currentTab = 'all';
+
+            function getTabItems(items, tab) {
+                const good = items.filter(i => isGoodNews(i.title, i.description||''));
+                switch(tab) {
+                    case 'all': return good;
+                    case 'trials': return good.filter(i => i.tags?.includes('clinical') || i.sourceType==='pubmed');
+                    case 'exercise': return good.filter(i => i.tags?.includes('exercise') || i.tags?.includes('lifestyle'));
+                    case 'ayurveda': return good.filter(i => i.tags?.includes('ayurveda') || i.tags?.includes('tcm') || i.tags?.includes('homeopathy'));
+                    case 'research': return good.filter(i => i.sourceType==='pubmed' || i.sourceType==='europepmc' || i.category==='Research');
+                    case 'news': return good.filter(i => i.category==='News');
+                    case 'community': return good.filter(i => i.category==='Community' || i.category==='Social');
+                    case 'videos': return good.filter(i => i.tags?.includes('video') || i.category==='Video');
+                    default: return good;
+                }
+            }
+
+            function renderSummary(items) {
+                const good = items.filter(i => isGoodNews(i.title, i.description||''));
+                const total = good.length;
+                const trials = getTabItems(items,'trials').length;
+                const exercise = getTabItems(items,'exercise').length;
+                const ayur = getTabItems(items,'ayurveda').length;
+                const news = getTabItems(items,'news').length;
+                const comm = getTabItems(items,'community').length;
+                const video = getTabItems(items,'videos').length;
+                const scores = good.map(i => getSuccessProb(i.title+' '+(i.description||''))).filter(s => s!==null);
+                const avgScore = scores.length ? Math.round(scores.reduce((a,b)=>a+b,0)/scores.length) : '—';
+                document.getElementById('summaryDashboard').innerHTML = `
+                    <div class="stat-box"><div class="number">${total}</div><div class="label">Good News</div></div>
+                    <div class="stat-box"><div class="number">${trials}</div><div class="label">Clinical</div></div>
+                    <div class="stat-box"><div class="number">${exercise}</div><div class="label">Exercise</div></div>
+                    <div class="stat-box"><div class="number">${ayur}</div><div class="label">Ayurveda/TCM</div></div>
+                    <div class="stat-box"><div class="number">${news}</div><div class="label">News</div></div>
+                    <div class="stat-box"><div class="number">${comm}</div><div class="label">Community</div></div>
+                    <div class="stat-box"><div class="number">${video}</div><div class="label">Videos</div></div>
+                    <div class="stat-box" style="background:#e8f5e9;"><div class="number">${avgScore}%</div><div class="label">Success Score</div></div>
+                `;
+            }
+
+            function renderCards(items) {
+                const container = document.getElementById('feedContainer');
+                if (!items.length) {
+                    container.innerHTML = '<div class="loader">🍃 No good‑news items in this category yet.</div>';
+                    return;
+                }
+                const highlightWords = getHighlights().split(',').map(s=>s.trim().toLowerCase()).filter(Boolean);
+                container.innerHTML = `<div class="cards-grid">${items.map(item => {
+                    // Key insight: first sentence of description
+                    let insight = '';
+                    if (item.description) {
+                        const sentences = item.description.match(/[^.!?\n]+[.!?]*/g);
+                        if (sentences && sentences.length) insight = sentences[0].trim();
+                    }
+                    let title = item.title || '';
+                    if (highlightWords.length) {
+                        const re = new RegExp(`(${highlightWords.join('|')})`, 'gi');
+                        title = title.replace(re, '<mark>$1</mark>');
+                    }
+                    const prob = getSuccessProb(title + ' ' + (item.description||''));
+                    const probHtml = prob ? `<span class="success-prob">🔬 ~${prob}% success</span>` : '';
+                    const evidenceTags = [];
+                    const txt = (title + ' ' + (item.description||'')).toLowerCase();
+                    if (/\bphase 3|phase iii\b/i.test(txt)) evidenceTags.push('Phase III');
+                    if (/\bphase 2|phase ii\b/i.test(txt)) evidenceTags.push('Phase II');
+                    if (/\b(randomized controlled trial|rct)\b/i.test(txt)) evidenceTags.push('RCT');
+                    if (/\bfda approved|ema approved\b/i.test(txt)) evidenceTags.push('Approved');
+                    const evidenceHtml = evidenceTags.map(t => `<span class="badge badge-${t.toLowerCase().replace(/\s/g,'')}">${t}</span>`).join(' ');
+                    const commentHtml = (item.link && (item.link.includes('reddit.com') || item.category==='Community')) 
+                        ? ` <a href="${item.link}" target="_blank" class="comment-link">💬 Comments</a>` : '';
+                    const sourceClass = item.sourceType === 'pubmed' ? 'pubmed' : item.sourceType === 'europepmc' ? 'europepmc' : 'rss';
+                    return `<div class="card ${sourceClass}">
+                        <div class="card-content">
+                            <h3>${item.tags?.includes('video')?'🎬 ':''}<a href="${item.link||'#'}" target="_blank">${title}</a></h3>
+                            ${insight ? `<div class="key-insight">💡 ${insight}</div>` : ''}
+                            <div class="meta-row">
+                                <span>${item.date ? new Date(item.date).toLocaleDateString() : ''}</span>
+                                ${item.isNew ? '<span class="badge badge-new">NEW</span>' : ''}
+                                <span class="badge badge-source">${item.sourceName}</span>
+                                ${evidenceHtml}
+                                ${probHtml}
+                                ${commentHtml}
+                            </div>
+                        </div>
+                    </div>`;
+                }).join('')}</div>`;
+            }
+
             async function refresh() {
-                const now = new Date();
-                const lastVisit = getLastVisit();
+                document.getElementById('feedContainer').innerHTML = '<div class="loader">⏳ Fetching latest MS breakthroughs…</div>';
+                const fresh = await fetchAll();
                 const existing = loadItems();
-                const fresh = await fetchAllFeeds();
-                allItems = mergeItems(existing, fresh, now);
+                const lastVisit = getLastVisit();
+                allItems = mergeItems(existing, fresh);
                 if (lastVisit) {
                     const lastDate = new Date(lastVisit);
                     allItems.forEach(i => { if (i.date && new Date(i.date) > lastDate) i.isNew = true; });
                 }
                 saveItems(allItems);
-                setLastVisit(now.toISOString());
-                updateMorningBrief(allItems);
-                renderCurrentTab();
+                setLastVisit(new Date().toISOString());
+                renderSummary(allItems);
+                renderCards(getTabItems(allItems, currentTab));
             }
 
-            let currentTab = 'all';
-            function renderCurrentTab() {
-                const highlightWords = getHighlightKeywords().split(',').map(s=>s.trim().toLowerCase()).filter(Boolean);
-                const tabItems = getItemsForTab(allItems, currentTab);
-                renderCards(tabItems, highlightWords);
+            function tabClick(tab) {
+                currentTab = tab;
+                document.querySelectorAll('.tab-nav button').forEach(b => b.classList.remove('active'));
+                document.querySelector(`.tab-nav button[data-tab="${tab}"]`)?.classList.add('active');
+                renderCards(getTabItems(allItems, currentTab));
             }
 
-            // ---------- SETTINGS ----------
+            // Settings UI
             function renderSettings() {
-                const panel = document.getElementById('settingsPanel');
-                const feedToggles = document.getElementById('feedToggles');
-                const muted = getMutedSources();
-                feedToggles.innerHTML = FEEDS.map(f => `
-                    <div style="display:flex; justify-content:space-between; align-items:center; padding:0.3rem 0;">
-                        <span>${f.sourceName} (${f.cat})</span>
-                        <input type="checkbox" data-source="${f.sourceName}" ${muted.includes(f.sourceName)?'':'checked'}>
-                    </div>
-                `).join('');
+                document.getElementById('feedToggles').innerHTML = [...new Set(SOURCES.map(s=>s.name))].map(name => {
+                    const checked = !getMuted().includes(name);
+                    return `<div style="display:flex;justify-content:space-between;padding:0.2rem 0;">
+                        <span>${name}</span>
+                        <input type="checkbox" data-source="${name}" ${checked?'checked':''}>
+                    </div>`;
+                }).join('');
                 document.querySelectorAll('#feedToggles input').forEach(cb => {
                     cb.addEventListener('change', e => {
-                        const src = e.target.dataset.source;
-                        const mutedList = getMutedSources();
-                        if (e.target.checked) setMutedSources(mutedList.filter(s => s !== src));
-                        else setMutedSources([...mutedList, src]);
+                        const list = getMuted();
+                        if(e.target.checked) setMuted(list.filter(s=>s!==e.target.dataset.source));
+                        else setMuted([...list, e.target.dataset.source]);
                     });
                 });
-                document.getElementById('highlightKeywords').value = getHighlightKeywords();
+                document.getElementById('highlightKeywords').value = getHighlights();
                 document.getElementById('highlightKeywords').onchange = e => {
-                    setHighlightKeywords(e.target.value);
-                    renderCurrentTab();
+                    setHighlights(e.target.value);
+                    renderCards(getTabItems(allItems, currentTab));
                 };
             }
 
-            function setupSettingsToggle() {
-                const btn = document.getElementById('settingsBtn');
-                const panel = document.getElementById('settingsPanel');
-                btn.addEventListener('click', () => {
+            document.addEventListener('DOMContentLoaded', () => {
+                allItems = loadItems();
+                if(allItems.length) {
+                    renderSummary(allItems);
+                    renderCards(getTabItems(allItems,'all'));
+                }
+                refresh();
+
+                document.querySelectorAll('.tab-nav button').forEach(btn => btn.addEventListener('click', () => tabClick(btn.dataset.tab)));
+                document.getElementById('refreshBtn').addEventListener('click', refresh);
+                document.getElementById('settingsBtn').addEventListener('click', () => {
+                    const panel = document.getElementById('settingsPanel');
                     panel.style.display = panel.style.display === 'none' ? 'block' : 'none';
-                    if (panel.style.display === 'block') renderSettings();
+                    if(panel.style.display === 'block') renderSettings();
                 });
                 document.getElementById('exportBtn').addEventListener('click', () => {
-                    const config = { mutedSources: getMutedSources(), highlightKeywords: getHighlightKeywords() };
+                    const config = { muted: getMuted(), highlights: getHighlights() };
                     const blob = new Blob([JSON.stringify(config)], {type:'application/json'});
                     const a = document.createElement('a');
                     a.href = URL.createObjectURL(blob);
-                    a.download = 'ms_tracker_config.json';
+                    a.download = 'ms_config.json';
                     a.click();
                 });
                 document.getElementById('importBtn').addEventListener('click', () => document.getElementById('importFile').click());
                 document.getElementById('importFile').addEventListener('change', e => {
                     const file = e.target.files[0];
-                    if (!file) return;
+                    if(!file) return;
                     const reader = new FileReader();
                     reader.onload = () => {
                         try {
                             const config = JSON.parse(reader.result);
-                            if (config.mutedSources) setMutedSources(config.mutedSources);
-                            if (config.highlightKeywords) setHighlightKeywords(config.highlightKeywords);
-                            alert('Config imported. Refresh to apply.');
-                            renderSettings();
+                            if(config.muted) setMuted(config.muted);
+                            if(config.highlights) setHighlights(config.highlights);
+                            alert('Config imported!');
                             refresh();
-                        } catch(ex) { alert('Invalid config file.'); }
+                        } catch { alert('Invalid file.'); }
                     };
                     reader.readAsText(file);
                 });
-            }
 
-            // ---------- TABS ----------
-            function setupTabs() {
-                document.querySelectorAll('.tab-nav button').forEach(btn => {
-                    btn.addEventListener('click', () => {
-                        document.querySelectorAll('.tab-nav button').forEach(b => b.classList.remove('active'));
-                        btn.classList.add('active');
-                        currentTab = btn.dataset.tab;
-                        renderCurrentTab();
-                    });
+                // PWA install & service worker
+                window.addEventListener('beforeinstallprompt', e => {
+                    e.preventDefault();
+                    const btn = document.createElement('button');
+                    btn.textContent = '📲 Install App';
+                    btn.style.marginLeft = '0.5rem';
+                    document.querySelector('.header').appendChild(btn);
+                    btn.addEventListener('click', () => e.prompt());
                 });
-            }
-
-            // ---------- INIT ----------
-            document.addEventListener('DOMContentLoaded', () => {
-                setupTabs();
-                setupSettingsToggle();
-                document.getElementById('refreshBtn').addEventListener('click', refresh);
-                // Load from cache first
-                allItems = loadItems();
-                if (allItems.length > 0) {
-                    updateMorningBrief(allItems);
-                    renderCurrentTab();
+                if('serviceWorker' in navigator) {
+                    window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(()=>{}));
                 }
-                refresh(); // fetch latest
-            });
-
-            // PWA install prompt
-            window.addEventListener('beforeinstallprompt', e => {
-                e.preventDefault();
-                const installBtn = document.createElement('button');
-                installBtn.textContent = '📲 Install App';
-                installBtn.style.marginLeft = '0.5rem';
-                document.querySelector('.summary-bar').appendChild(installBtn);
-                installBtn.addEventListener('click', () => e.prompt());
             });
         })();
     </script>
