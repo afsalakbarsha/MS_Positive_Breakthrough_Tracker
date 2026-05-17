@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MS Positive Breakthrough Tracker</title>
+    <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22MS%20Good%20News%22%2C%22short_name%22%3A%22MS%20Good%20News%22%2C%22start_url%22%3A%22.%2F%22%2C%22display%22%3A%22standalone%22%2C%22theme_color%22%3A%22%2327ae60%22%2C%22background_color%22%3A%22%23ffffff%22%7D">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: system-ui, -apple-system, sans-serif; background: #f5f7fa; color: #1e293b; line-height: 1.5; }
+        .container { max-width: 1000px; margin: 0 auto; padding: 1rem; }
+        header { background: #27ae60; color: white; padding: 1.2rem; border-radius: 1rem; margin-bottom: 1rem; }
+        header h1 { font-size: 1.8rem; display: flex; align-items: center; gap: 0.5rem; }
+        .summary-card { background: #eafaf1; border-radius: 0.8rem; padding: 1rem; margin-bottom: 1.2rem; font-weight: 500; }
+        .controls { display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; margin-bottom: 1rem; }
+        button, .btn-link { background: #3498db; color: white; border: none; padding: 0.6rem 1.2rem; border-radius: 0.5rem; cursor: pointer; font-weight: 600; font-size: 0.95rem; }
+        button.secondary { background: #95a5a6; }
+        .warning-banner { background: #fff3cd; border-left: 4px solid #ffc107; padding: 0.8rem; margin-bottom: 1.2rem; border-radius: 0.4rem; font-size: 0.9rem; }
+        .goodnews-banner { background: #d4edda; border-left: 4px solid #28a745; padding: 0.8rem; margin-bottom: 1.2rem; border-radius: 0.4rem; font-size: 0.9rem; }
+        .section { margin-bottom: 2rem; }
+        .section h2 { font-size: 1.4rem; margin-bottom: 0.8rem; color: #2c3e50; border-bottom: 2px solid #e0e6ed; padding-bottom: 0.3rem; }
+        .card { background: white; border-radius: 0.8rem; padding: 1rem; margin-bottom: 0.8rem; box-shadow: 0 2px 8px rgba(0,0,0,0.06); transition: 0.2s; position: relative; }
+        .card:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        .card a { color: #2980b9; text-decoration: none; font-weight: 600; }
+        .card a:hover { text-decoration: underline; }
+        .meta { font-size: 0.8rem; color: #7f8c8d; margin-top: 0.3rem; display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+        .badge { padding: 0.15rem 0.5rem; border-radius: 0.3rem; font-size: 0.7rem; font-weight: 600; }
+        .badge-new { background: #e74c3c; color: white; }
+        .badge-cred-high { background: #d4edda; color: #155724; }
+        .badge-cred-med { background: #fff3cd; color: #856404; }
+        .badge-cred-low { background: #f8d7da; color: #721c24; }
+        .badge-evidence { background: #cce5ff; color: #004085; }
+        .reading-time { color: #95a5a6; font-size: 0.75rem; }
+        .loader { text-align: center; padding: 2rem; font-style: italic; color: #7f8c8d; }
+        .pull-indicator { text-align: center; color: #7f8c8d; padding: 0.5rem; display: none; }
+        .settings-panel { background: white; border-radius: 0.8rem; padding: 1rem; margin-bottom: 1.2rem; box-shadow: 0 2px 8px rgba(0,0,0,0.06); display: none; }
+        .settings-panel h3 { margin-bottom: 0.8rem; }
+        .feed-toggle { display: flex; justify-content: space-between; align-items: center; padding: 0.3rem 0; }
+        .highlight { background-color: #f9e79f; padding: 0 0.1rem; border-radius: 0.2rem; }
+        @media (max-width: 600px) {
+            header h1 { font-size: 1.4rem; }
+            .controls button { flex: 1; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🧠 MS Positive Breakthrough Tracker</h1>
+            <p id="updateTime">Updating…</p>
+        </header>
+        <div class="warning-banner">
+            ⚠️ Patient stories and alternative medicine posts are automatically collected. They are <strong>not verified</strong> and are NOT medical advice. Always consult your neurologist.
+        </div>
+        <div class="goodnews-banner">
+            🌟 <strong>Good‑news filter active:</strong> Only breakthroughs, successful treatments, and recovery stories appear.
+        </div>
+
+        <!-- Morning brief -->
+        <div id="morningBrief" class="summary-card" style="display:none;"></div>
+
+        <!-- Pull to refresh indicator -->
+        <div id="pullIndicator" class="pull-indicator">⬇️ Pull down to refresh</div>
+
+        <!-- Controls -->
+        <div class="controls">
+            <button id="refreshBtn">🔄 Refresh Now</button>
+            <button id="notifBtn" class="secondary">🔔 Enable Daily Notifications</button>
+            <button id="settingsBtn" class="secondary">⚙️ Personalize</button>
+            <span id="newCountBadge" style="display:none; align-self:center; background:#e74c3c; color:white; padding:0.3rem 0.7rem; border-radius:1rem; font-size:0.85rem; margin-left:0.5rem;"></span>
+        </div>
+
+        <!-- Settings panel -->
+        <div id="settingsPanel" class="settings-panel">
+            <h3>Personalize Your Feed</h3>
+            <div id="feedToggles"></div>
+            <label style="display:block; margin-top:1rem;">Highlight keywords (comma separated):<br>
+                <input type="text" id="highlightKeywords" placeholder="ocrelizumab, BTK inhibitor, remyelination" style="width:100%; padding:0.4rem;">
+            </label>
+            <div style="margin-top:1rem;">
+                <button id="exportBtn" class="secondary">📥 Export Config</button>
+                <button id="importBtn" class="secondary">📤 Import Config</button>
+                <input type="file" id="importFile" accept=".json" style="display:none;">
+            </div>
+        </div>
+
+        <div id="status" class="status-msg" style="display:none;"></div>
+        <div id="content">
+            <div class="loader">⏳ Fetching latest positive MS updates…</div>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // ---------- CONFIGURATION ----------
+            const DAYS_TO_KEEP = 7;
+            const STORAGE_KEY = 'ms_items';
+            const LAST_VISIT_KEY = 'ms_last_visit';
+            const MUTED_SOURCES_KEY = 'ms_muted_sources';
+            const HIGHLIGHT_KEYWORDS_KEY = 'ms_highlight_keywords';
+            const PROXIES = [
+                url => `https://api.allorigins.win/raw?url=${encodeURIComponent(url)}`,
+                url => `https://corsproxy.io/?${encodeURIComponent(url)}`,
+            ];
+
+            // Feeds – add your own PubMed RSS, Facebook page ID, YouTube channel ID as needed
+            const FEEDS = [
+                // Research – PubMed RSS (generate from pubmed.ncbi.nlm.nih.gov search → Create RSS)
+                { cat: 'Research', url: 'https://pubmed.ncbi.nlm.nih.gov/rss/search/1t0V9W2T6YrH0jJIvBqJGPvKZ0ZOQNl9qO8aWC1Hpm6mIcA-/?limit=15&utm_campaign=pubmed-2&fc=20260517052421', type: 'rss', sourceName: 'PubMed MS general' },
+                // Complementary medicine – add your own
+                // { cat: 'Research', url: 'YOUR_AYURVEDA_RSS', type: 'rss', sourceName: 'PubMed Ayurveda' },
+                // { cat: 'Research', url: 'YOUR_HOMEOPATHY_RSS', type: 'rss', sourceName: 'PubMed Homeopathy' },
+                // { cat: 'Research', url: 'YOUR_TCM_RSS', type: 'rss', sourceName: 'PubMed TCM' },
+                // News
+                { cat: 'News', url: 'https://multiplesclerosisnewstoday.com/feed/', type: 'rss', sourceName: 'MS News Today' },
+                { cat: 'News', url: 'https://news.google.com/rss/search?q=multiple+sclerosis+treatment&hl=en-US&gl=US&ceid=US:en', type: 'rss', sourceName: 'Google News MS' },
+                // Community
+                { cat: 'Community', url: 'https://www.reddit.com/r/MultipleSclerosis/.rss', type: 'rss', sourceName: 'Reddit r/MS' },
+                { cat: 'Community', url: 'https://www.reddit.com/r/MultipleSclerosisWins/.rss', type: 'rss', sourceName: 'Reddit r/MSWins' },
+                { cat: 'Community', url: 'https://healthunlocked.com/mssociety/posts/rss', type: 'rss', sourceName: 'HealthUnlocked MS' },
+                { cat: 'Community', url: 'https://www.patientslikeme.com/conditions/1-multiple-sclerosis/forum.rss', type: 'rss', sourceName: 'PatientsLikeMe MS' },
+                // Social
+                { cat: 'Social Media', url: 'https://mastodon.social/api/v1/timelines/tag/multiplesclerosis?limit=40', type: 'json', sourceName: 'Mastodon #MS' },
+                // Optional YouTube channel RSS (replace channel_id)
+                // { cat: 'Video', url: 'https://www.youtube.com/feeds/videos.xml?channel_id=UC...', type: 'rss', sourceName: 'YouTube MS Channel' },
+                // Optional Facebook page RSS (replace page_id)
+                // { cat: 'News', url: 'https://www.facebook.com/feeds/page.php?id=...&format=rss20', type: 'rss', sourceName: 'Facebook MS Page' },
+            ];
+
+            // Good‑news filter
+            const POSITIVE_WORDS = [
+                'cure', 'cured', 'healed', 'remission', 'reversal', 'reversed', 'breakthrough',
+                'effective', 'success', 'promising', 'approved', 'new treatment', 'new therapy',
+                'stem cell', 'remyelination', 'repair', 'neuroprotection', 'halt progression',
+                'slow progression', 'improved', 'improvement', 'positive results', 'benefit',
+                'restored', 'recovery', 'recovered', 'walking', 'symptom-free', 'symptom free',
+                'disease-modifying', 'disease modifying', 'better', 'hope', 'landmark',
+                'groundbreaking', 'miracle', 'no more ms', 'free of ms', 'ayurveda',
+                'homeopathy', 'traditional chinese medicine', 'herbal', 'acupuncture',
+                'good news', 'positive', 'excited', 'amazing', 'fantastic', 'wonderful',
+                'first patient', 'first-ever', 'historic', 'game changer', 'game-changer',
+                'halted', 'stopped progression', 'no evidence of disease', 'ned'
+            ];
+            const NEGATIVE_WORDS = [
+                'fails', 'failed', 'no benefit', 'ineffective', 'worsens', 'worsening',
+                'death', 'died', 'dead', 'tragedy', 'disappointing', 'setback',
+                'no improvement', 'no effect', 'no cure', 'still no cure', 'no treatment',
+                'sad', 'suffering', 'relapse'  // standalone negative
+            ];
+            const MISINFO_WORDS = [
+                'snake venom', 'quantum healing', 'detox cure', 'big pharma conspiracy',
+                'secret cure', 'miracle mineral', 'bleach', 'cure all', 'ancient remedy',
+                'conspiracy', 'suppressed cure'
+            ];
+
+            function isGoodNews(title, description = '') {
+                const text = (title + ' ' + description).toLowerCase();
+                for (const word of MISINFO_WORDS) if (text.includes(word)) return false;
+                for (const word of NEGATIVE_WORDS) if (text.includes(word)) return false;
+                for (const word of POSITIVE_WORDS) if (text.includes(word)) return true;
+                return false;
+            }
+
+            // Credibility scoring
+            function getCredibility(feedUrl, sourceName) {
+                const highCred = ['pubmed', 'nih.gov', 'clinicaltrials.gov', 'multiplesclerosisnewstoday.com'];
+                const medCred = ['healthunlocked.com', 'patientslikeme.com'];
+                const lowCred = ['reddit.com', 'mastodon.social'];
+                if (highCred.some(d => feedUrl.includes(d))) return { score: 3, label: 'High' };
+                if (medCred.some(d => feedUrl.includes(d))) return { score: 2, label: 'Medium' };
+                if (lowCred.some(d => feedUrl.includes(d))) return { score: 1, label: 'Low' };
+                return { score: 2, label: 'Medium' };
+            }
+
+            function getEvidenceTags(text) {
+                const tags = [];
+                if (/\b(randomized controlled trial|rct)\b/i.test(text)) tags.push('RCT');
+                if (/\b(phase 3|phase iii|phase 2|phase ii)\b/i.test(text)) tags.push('Clinical Trial');
+                if (/\b(fda approved|ema approved)\b/i.test(text)) tags.push('Approved');
+                if (/\b(meta.analysis|systematic review)\b/i.test(text)) tags.push('Meta-analysis');
+                return tags;
+            }
+
+            function estimateReadingTime(text) {
+                const words = text.split(/\s+/).length;
+                const min = Math.max(1, Math.round(words / 200));
+                return `${min} min read`;
+            }
+
+            // ---------- STORAGE HELPERS ----------
+            function loadItems() { try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; } catch(e) { return []; } }
+            function saveItems(items) { localStorage.setItem(STORAGE_KEY, JSON.stringify(items)); }
+            function getLastVisit() { return localStorage.getItem(LAST_VISIT_KEY) || null; }
+            function setLastVisit(d) { localStorage.setItem(LAST_VISIT_KEY, d); }
+            function getMutedSources() { try { return JSON.parse(localStorage.getItem(MUTED_SOURCES_KEY)) || []; } catch(e) { return []; } }
+            function setMutedSources(arr) { localStorage.setItem(MUTED_SOURCES_KEY, JSON.stringify(arr)); }
+            function getHighlightKeywords() { return localStorage.getItem(HIGHLIGHT_KEYWORDS_KEY) || ''; }
+            function setHighlightKeywords(s) { localStorage.setItem(HIGHLIGHT_KEYWORDS_KEY, s); }
+
+            // ---------- FETCH ----------
+            async function fetchWithProxy(url) {
+                try {
+                    const resp = await fetch(url, { signal: AbortSignal.timeout(8000) });
+                    if (resp.ok) return resp;
+                } catch(e) {}
+                for (const pf of PROXIES) {
+                    try {
+                        const resp = await fetch(pf(url), { signal: AbortSignal.timeout(12000) });
+                        if (resp.ok) return resp;
+                    } catch(e) {}
+                }
+                throw new Error(`Cannot fetch ${url}`);
+            }
+
+            async function fetchRSS(url) {
+                const resp = await fetchWithProxy(url);
+                const text = await resp.text();
+                const parser = new DOMParser();
+                const xml = parser.parseFromString(text, 'application/xml');
+                return Array.from(xml.querySelectorAll('item')).map(item => ({
+                    id: item.querySelector('guid')?.textContent || item.querySelector('link')?.textContent || '',
+                    title: cleanHtml(item.querySelector('title')?.textContent || 'No title'),
+                    link: item.querySelector('link')?.textContent || '',
+                    date: item.querySelector('pubDate')?.textContent ? new Date(item.querySelector('pubDate').textContent).toISOString() : new Date().toISOString(),
+                    description: item.querySelector('description')?.textContent || ''
+                }));
+            }
+
+            async function fetchMastodon(url) {
+                const resp = await fetchWithProxy(url);
+                const data = await resp.json();
+                return data.map(toot => ({
+                    id: toot.uri || toot.url,
+                    title: cleanHtml(toot.content).substring(0, 200) + '...',
+                    link: toot.url,
+                    date: toot.created_at,
+                    description: toot.content
+                }));
+            }
+
+            function cleanHtml(html) {
+                const d = document.createElement('div');
+                d.innerHTML = html;
+                return d.textContent || d.innerText || '';
+            }
+            function escapeHtml(text) {
+                const d = document.createElement('div');
+                d.textContent = text;
+                return d.innerHTML;
+            }
+
+            // ---------- MERGE ----------
+            function mergeItems(existing, fresh, now) {
+                const cutoff = new Date(now - DAYS_TO_KEEP*86400000).toISOString();
+                const map = new Map();
+                existing.forEach(i => { if (i.date >= cutoff) map.set(i.id, i); });
+                fresh.forEach(i => {
+                    if (!i.date || i.date < cutoff) return;
+                    if (!map.has(i.id)) map.set(i.id, { ...i, isNew: true });
+                    else map.set(i.id, { ...map.get(i.id), ...i, isNew: map.get(i.id).isNew || false });
+                });
+                return Array.from(map.values()).sort((a,b) => (b.date||'').localeCompare(a.date||''));
+            }
+
+            // ---------- RENDER ----------
+            function renderCategories(items, mutedSources) {
+                const filtered = items.filter(item => {
+                    if (mutedSources.includes(item.sourceName)) return false;
+                    return isGoodNews(item.title, item.description || '');
+                });
+                const categories = { 'Research':[], 'News':[], 'Community':[], 'Social Media':[], 'Patient Story (unverified)':[], 'Video':[] };
+                filtered.forEach(item => {
+                    let cat = item.category || 'News';
+                    if (cat === 'Community' || cat === 'Social Media') {
+                        if (isGoodNews(item.title, item.description)) cat = 'Patient Story (unverified)';
+                    }
+                    if (categories[cat]) categories[cat].push(item);
+                    else categories['News'].push(item);
+                });
+
+                const highlightWords = getHighlightKeywords().split(',').map(s=>s.trim().toLowerCase()).filter(Boolean);
+                let html = '';
+                for (const [cat, items] of Object.entries(categories)) {
+                    if (items.length === 0) continue;
+                    html += `<div class="section"><h2>${cat}</h2>`;
+                    items.forEach(item => {
+                        let titleHtml = escapeHtml(item.title);
+                        if (highlightWords.length) {
+                            const regex = new RegExp(`(${highlightWords.map(w=>w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')})`, 'gi');
+                            titleHtml = titleHtml.replace(regex, '<span class="highlight">$1</span>');
+                        }
+                        const newBadge = item.isNew ? '<span class="badge badge-new">NEW</span>' : '';
+                        const cred = getCredibility(item.source || '', item.sourceName || '');
+                        const credBadge = `<span class="badge badge-cred-${cred.label.toLowerCase()}">Cred: ${cred.label}</span>`;
+                        const evidenceTags = getEvidenceTags((item.title+' '+ (item.description||'')).toLowerCase());
+                        const evidenceBadges = evidenceTags.map(t => `<span class="badge badge-evidence">${t}</span>`).join(' ');
+                        const readTime = estimateReadingTime(item.description || '');
+                        const dateStr = item.date ? new Date(item.date).toLocaleDateString() : '';
+                        html += `
+                            <div class="card">
+                                <a href="${escapeHtml(item.link)}" target="_blank" rel="noopener">${titleHtml}</a>
+                                <div class="meta">
+                                    <span>${dateStr}</span>
+                                    ${newBadge}
+                                    ${credBadge}
+                                    ${evidenceBadges}
+                                    <span class="reading-time">${readTime}</span>
+                                </div>
+                            </div>`;
+                    });
+                    html += '</div>';
+                }
+                return html || '<p style="text-align:center;">No good‑news updates today. 🍃</p>';
+            }
+
+            // ---------- MORNING BRIEF ----------
+            function showMorningBrief(newItems) {
+                const briefEl = document.getElementById('morningBrief');
+                if (newItems.length === 0) {
+                    briefEl.style.display = 'none';
+                    return;
+                }
+                const catCount = {};
+                newItems.forEach(i => {
+                    let cat = i.category === 'Community' || i.category === 'Social Media' ? 'Patient Stories' : i.category;
+                    catCount[cat] = (catCount[cat] || 0) + 1;
+                });
+                const parts = Object.entries(catCount).map(([cat, n]) => `${n} ${cat.toLowerCase()}`);
+                briefEl.innerHTML = `🌅 <strong>Since your last visit:</strong> ${parts.join(', ')} – all positive news.`;
+                briefEl.style.display = 'block';
+            }
+
+            // ---------- REFRESH ----------
+            async function refresh(showStatus = true) {
+                const statusEl = document.getElementById('status');
+                if (showStatus) { statusEl.style.display='block'; statusEl.textContent='⏳ Fetching…'; }
+                const now = new Date();
+                const lastVisit = getLastVisit();
+                const existing = loadItems();
+                const allFeeds = FEEDS.filter(f => !getMutedSources().includes(f.sourceName));
+                const fresh = [];
+                for (const feed of allFeeds) {
+                    try {
+                        let entries;
+                        if (feed.type === 'rss') entries = await fetchRSS(feed.url);
+                        else if (feed.type === 'json') entries = await fetchMastodon(feed.url);
+                        else continue;
+                        entries.forEach(e => {
+                            e.category = feed.cat;
+                            e.sourceName = feed.sourceName;
+                            e.source = feed.url;
+                        });
+                        fresh.push(...entries);
+                    } catch(e) { console.warn(`Feed ${feed.sourceName} failed`, e); }
+                }
+                const merged = mergeItems(existing, fresh, now);
+                if (lastVisit) {
+                    const lastDate = new Date(lastVisit);
+                    merged.forEach(i => { if (i.date && new Date(i.date) > lastDate) i.isNew = true; });
+                }
+                saveItems(merged);
+                setLastVisit(now.toISOString());
+                document.getElementById('updateTime').textContent = `Last updated: ${now.toLocaleString()}`;
+                const muted = getMutedSources();
+                const newItems = merged.filter(i => i.isNew && !muted.includes(i.sourceName) && isGoodNews(i.title,i.description||''));
+                const newCount = newItems.length;
+                const badge = document.getElementById('newCountBadge');
+                if (newCount > 0) { badge.style.display='inline-block'; badge.textContent=`${newCount} new`; }
+                else badge.style.display='none';
+                showMorningBrief(newItems);
+                document.getElementById('content').innerHTML = renderCategories(merged, muted);
+                if (showStatus) statusEl.style.display='none';
+                if (Notification.permission === 'granted' && newCount > 0) {
+                    new Notification('MS Positive Tracker', { body: `${newCount} new good‑news update${newCount>1?'s':''}.` });
+                }
+            }
+
+            // ---------- SETTINGS PANEL ----------
+            function renderSettings() {
+                const panel = document.getElementById('settingsPanel');
+                const feedToggles = document.getElementById('feedToggles');
+                const muted = getMutedSources();
+                feedToggles.innerHTML = FEEDS.map(f => `
+                    <div class="feed-toggle">
+                        <span>${f.sourceName} (${f.cat})</span>
+                        <input type="checkbox" data-source="${f.sourceName}" ${muted.includes(f.sourceName)?'':'checked'}>
+                    </div>
+                `).join('');
+                document.querySelectorAll('#feedToggles input').forEach(cb => {
+                    cb.addEventListener('change', e => {
+                        const source = e.target.dataset.source;
+                        const muted = getMutedSources();
+                        if (e.target.checked) {
+                            setMutedSources(muted.filter(s => s !== source));
+                        } else {
+                            if (!muted.includes(source)) muted.push(source);
+                            setMutedSources(muted);
+                        }
+                    });
+                });
+                document.getElementById('highlightKeywords').value = getHighlightKeywords();
+                document.getElementById('highlightKeywords').addEventListener('change', e => {
+                    setHighlightKeywords(e.target.value);
+                    refresh(false); // re-render
+                });
+            }
+
+            function setupSettingsToggle() {
+                const btn = document.getElementById('settingsBtn');
+                const panel = document.getElementById('settingsPanel');
+                btn.addEventListener('click', () => {
+                    panel.style.display = panel.style.display === 'none' ? 'block' : 'none';
+                    if (panel.style.display === 'block') renderSettings();
+                });
+                // Export/Import
+                document.getElementById('exportBtn').addEventListener('click', () => {
+                    const config = {
+                        mutedSources: getMutedSources(),
+                        highlightKeywords: getHighlightKeywords(),
+                    };
+                    const blob = new Blob([JSON.stringify(config, null, 2)], {type:'application/json'});
+                    const a = document.createElement('a');
+                    a.href = URL.createObjectURL(blob);
+                    a.download = 'ms_tracker_config.json';
+                    a.click();
+                });
+                document.getElementById('importBtn').addEventListener('click', () => {
+                    document.getElementById('importFile').click();
+                });
+                document.getElementById('importFile').addEventListener('change', e => {
+                    const file = e.target.files[0];
+                    if (!file) return;
+                    const reader = new FileReader();
+                    reader.onload = () => {
+                        try {
+                            const config = JSON.parse(reader.result);
+                            if (config.mutedSources) setMutedSources(config.mutedSources);
+                            if (config.highlightKeywords) setHighlightKeywords(config.highlightKeywords);
+                            alert('Config imported! Refresh to apply.');
+                            renderSettings();
+                            refresh(false);
+                        } catch(ex) { alert('Invalid config file.'); }
+                    };
+                    reader.readAsText(file);
+                });
+            }
+
+            // ---------- PULL TO REFRESH ----------
+            function setupPullToRefresh() {
+                let startY = 0;
+                const indicator = document.getElementById('pullIndicator');
+                document.addEventListener('touchstart', e => {
+                    if (window.scrollY === 0) startY = e.touches[0].clientY;
+                }, {passive:true});
+                document.addEventListener('touchmove', e => {
+                    if (window.scrollY === 0) {
+                        const delta = e.touches[0].clientY - startY;
+                        if (delta > 70) indicator.style.display = 'block';
+                    }
+                }, {passive:true});
+                document.addEventListener('touchend', e => {
+                    if (indicator.style.display === 'block') {
+                        indicator.style.display = 'none';
+                        refresh(true);
+                    }
+                });
+            }
+
+            // ---------- NOTIFICATIONS ----------
+            function setupNotificationBtn() {
+                const btn = document.getElementById('notifBtn');
+                if (!('Notification' in window)) { btn.disabled=true; btn.textContent='Not supported'; return; }
+                if (Notification.permission === 'granted') { btn.textContent='🔔 ON'; btn.classList.add('secondary'); }
+                else if (Notification.permission === 'denied') { btn.disabled=true; btn.textContent='Blocked'; }
+                else btn.addEventListener('click', async () => {
+                    const r = await Notification.requestPermission();
+                    if (r === 'granted') { btn.textContent='🔔 ON'; btn.classList.add('secondary'); }
+                    else { btn.textContent='Denied'; btn.disabled=true; }
+                });
+            }
+
+            // ---------- INIT ----------
+            document.addEventListener('DOMContentLoaded', () => {
+                setupNotificationBtn();
+                setupSettingsToggle();
+                setupPullToRefresh();
+                document.getElementById('refreshBtn').addEventListener('click', ()=>refresh(true));
+                // Load initial data
+                const existing = loadItems();
+                if (existing.length > 0) {
+                    document.getElementById('content').innerHTML = renderCategories(existing, getMutedSources());
+                    document.getElementById('updateTime').textContent = `Last updated: ${new Date().toLocaleString()}`;
+                }
+                refresh(false);
+            });
+
+            // PWA install prompt
+            window.addEventListener('beforeinstallprompt', e => {
+                e.preventDefault();
+                const installBtn = document.createElement('button');
+                installBtn.textContent = '📲 Install App';
+                installBtn.className = 'secondary';
+                document.querySelector('.controls').appendChild(installBtn);
+                installBtn.addEventListener('click', () => e.prompt());
+            });
+        })();
+    </script>
+</body>
+</html>
